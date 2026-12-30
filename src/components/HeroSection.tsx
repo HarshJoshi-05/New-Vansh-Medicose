@@ -95,12 +95,12 @@ export default function HeroSection() {
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={STORE_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 sm:w-auto sm:py-2.5"
             >
               <MapPin className="h-4 w-4" />
               <span>Get directions</span>
@@ -108,7 +108,7 @@ export default function HeroSection() {
 
             <a
               href={`tel:${STORE_INFO.primaryPhone.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-white px-5 py-3 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 sm:w-auto sm:py-2.5"
             >
               <Phone className="h-4 w-4" />
               <span>Call now</span>

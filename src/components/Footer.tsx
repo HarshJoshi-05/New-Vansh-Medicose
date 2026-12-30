@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
 export default function Footer() {
   return (
     <footer className="border-t border-emerald-800 bg-emerald-950 text-emerald-50">
-      <div className="mx-auto max-w-[1440px] px-8 py-12 sm:px-[60px] lg:px-20">
+      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-24 sm:px-10 sm:py-12 lg:px-20">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand & Summary */}
           <div className="md:col-span-5">

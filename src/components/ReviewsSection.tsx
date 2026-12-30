@@ -38,7 +38,7 @@ function GoogleGIcon() {
 
 function ReviewCard({ review }: { review: ReviewItem }) {
   return (
-    <div className="mx-2.5 flex w-[340px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 sm:w-[370px]">
+    <div className="mx-2 flex w-[285px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:mx-2.5 sm:w-[370px] sm:p-5">
       <div>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-0.5">

@@ -158,8 +158,71 @@ export default function StockRegisterSection() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      {/* Mobile Card List (< md) */}
+      <div className="mt-5 space-y-3 md:hidden">
+        {filteredItems.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-500">
+            No matching medicines found
+            {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
+            {query ? ` for “${query}”` : ""}.
+          </div>
+        ) : (
+          filteredItems.map((item) => {
+            const isLowStock = item.units <= 10;
+            return (
+              <button
+                key={`mobile-${item.id}`}
+                type="button"
+                onClick={() => setSelectedItem(item)}
+                className="w-full rounded-2xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-emerald-500"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">
+                      {item.brandName}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {item.composition} · {item.manufacturer}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 text-xs font-semibold ${
+                      isLowStock ? "text-amber-600" : "text-emerald-700"
+                    }`}
+                  >
+                    {isLowStock ? "Low Stock" : "In Stock"}
+                  </span>
+                </div>
+
+                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-xs">
+                  <div>
+                    <p className="text-[10px] text-slate-400">Batch / Exp</p>
+                    <p className="font-mono font-medium text-slate-800">
+                      {item.batchNo}
+                    </p>
+                    <p className="text-[11px] text-slate-500">{item.expiry}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-400">Units</p>
+                    <p className="font-mono font-semibold text-slate-900">
+                      {item.units}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] text-slate-400">MRP</p>
+                    <p className="font-mono font-semibold text-slate-900">
+                      ₹{item.mrp.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop Table (>= md) */}
+      <div className="mt-5 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>

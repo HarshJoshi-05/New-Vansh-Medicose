@@ -54,7 +54,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-[#f4f7f5]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-8 sm:px-[60px] lg:px-20">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-10 lg:px-20">
         {/* Brand */}
         <a href="#" className="flex shrink-0 items-center gap-2.5">
           <img

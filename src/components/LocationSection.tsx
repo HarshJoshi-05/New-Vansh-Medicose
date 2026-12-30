@@ -196,7 +196,7 @@ export default function LocationSection() {
                 <iframe
                   title="New Vansh Medicose & Departmental Store Google Map"
                   src="https://maps.google.com/maps?q=28.6198008,77.3703253&z=16&output=embed"
-                  className="h-full min-h-[340px] w-full border-0"
+                  className="h-[280px] w-full border-0 sm:h-full sm:min-h-[340px]"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />

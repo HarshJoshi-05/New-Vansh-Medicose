@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import QRCode from "qrcode";
 import {
   Check,
   Copy,
@@ -11,10 +10,12 @@ import {
   Smartphone,
   MessageCircle,
   ClipboardList,
+  Maximize2,
+  X,
 } from "lucide-react";
 import { STORE_INFO } from "@/data/outletData";
 
-const FALLBACK_SITE_URL = "https://new-vansh-medicose.vercel.app";
+const SITE_URL = "https://new-vansh-medicose.vercel.app/";
 
 const SCAN_FEATURES = [
   {
@@ -38,30 +39,21 @@ const SCAN_FEATURES = [
 ];
 
 export default function CounterQrSection() {
-  const [siteUrl, setSiteUrl] = useState(FALLBACK_SITE_URL);
-  const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [copied, setCopied] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   useEffect(() => {
-    const activeUrl = window.location.origin || FALLBACK_SITE_URL;
-    setSiteUrl(activeUrl);
-
-    QRCode.toDataURL(activeUrl, {
-      width: 480,
-      margin: 2,
-      color: {
-        dark: "#064e3b",
-        light: "#ffffff",
-      },
-      errorCorrectionLevel: "M",
-    })
-      .then((url) => setQrDataUrl(url))
-      .catch(() => setQrDataUrl(""));
-  }, []);
+    if (!isZoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsZoomed(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isZoomed]);
 
   const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(siteUrl);
+      await navigator.clipboard.writeText(SITE_URL);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -116,38 +108,39 @@ export default function CounterQrSection() {
             </span>
           </div>
 
-          <div className="my-6 flex flex-col items-center">
-            <div className="rounded-2xl border-2 border-emerald-600/20 bg-emerald-50/40 p-4">
-              {qrDataUrl ? (
-                <img
-                  src={qrDataUrl}
-                  alt={`QR code to open ${siteUrl}`}
-                  className="h-48 w-48 rounded-xl bg-white p-2 shadow-2xs sm:h-52 sm:w-52"
-                />
-              ) : (
-                <div className="flex h-48 w-48 items-center justify-center rounded-xl bg-white text-xs text-slate-400 sm:h-52 sm:w-52">
-                  Generating QR…
-                </div>
-              )}
-            </div>
+          <div className="my-5 flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setIsZoomed(true)}
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xs transition-all hover:border-emerald-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              aria-label="Enlarge Counter QR code"
+            >
+              <img
+                src="/counter-qr.png"
+                alt="Scan to open New Vansh Medicose website (https://new-vansh-medicose.vercel.app/)"
+                className="h-56 w-56 rounded-xl object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-60 sm:w-60"
+              />
+              <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 group-hover:text-emerald-700">
+                <Maximize2 className="h-3 w-3" />
+                <span>Click to enlarge</span>
+              </span>
+            </button>
 
             <p className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1 font-mono text-[11px] text-slate-700">
               <Smartphone className="h-3.5 w-3.5 text-emerald-700" />
-              <span className="max-w-[240px] truncate">{siteUrl}</span>
+              <span className="max-w-[260px] truncate">{SITE_URL}</span>
             </p>
           </div>
 
           <div className="flex w-full flex-wrap items-center justify-center gap-3 border-t border-slate-100 pt-4">
-            {qrDataUrl && (
-              <a
-                href={qrDataUrl}
-                download="new-vansh-medicose-counter-qr.png"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download QR</span>
-              </a>
-            )}
+            <a
+              href="/counter-qr.png"
+              download="new-vansh-medicose-counter-qr.png"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download QR</span>
+            </a>
 
             <button
               type="button"
@@ -216,6 +209,51 @@ export default function CounterQrSection() {
           </div>
         </div>
       </div>
+
+      {/* Enlarged QR Modal */}
+      {isZoomed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged Counter QR code"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-[2px]"
+          onClick={() => setIsZoomed(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="text-left">
+                <p className="text-xs font-semibold text-emerald-700">
+                  {STORE_INFO.shortName} Pharmacy
+                </p>
+                <p className="text-sm font-bold text-slate-900">
+                  Scan to open website
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsZoomed(false)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                aria-label="Close enlarged QR"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="my-5 flex justify-center">
+              <img
+                src="/counter-qr.png"
+                alt="Enlarged Counter QR code for New Vansh Medicose"
+                className="h-80 w-80 rounded-2xl border border-slate-200 bg-white p-2 object-contain sm:h-96 sm:w-96"
+              />
+            </div>
+
+            <p className="font-mono text-xs text-slate-600">{SITE_URL}</p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

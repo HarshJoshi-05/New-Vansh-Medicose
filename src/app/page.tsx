@@ -13,10 +13,10 @@ import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#f4f7f5]">
+    <div className="min-h-screen overflow-x-hidden bg-[#f4f7f5]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-[1440px] px-8 py-10 sm:px-[60px] sm:py-12 lg:px-20">
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-10 sm:py-12 lg:px-20">
         {/* Top Hero / Outlet Header */}
         <HeroSection />
 
